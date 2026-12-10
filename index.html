@@ -1,151 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>CESAR LAB 5.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<title>CESAR LAB 5.1</title>
 <style>
+:root{--bg:#080d16;--panel:#111b2a;--blue:#168cff;--cyan:#48d9ff;--silver:#d9e5f2;--muted:#91a4bb}
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:#edf3ff;font-family:Arial,sans-serif}
-header{padding:27px 20px;background:linear-gradient(135deg,#101e36,#102e50);border-bottom:1px solid #28486c}
-small{color:#62c6ff;letter-spacing:2px}
-h1{font-size:29px;margin:12px 0}
-p{color:#a9bad1;line-height:1.6}
-main{padding:20px;max-width:850px;margin:auto}
-.status{padding:14px;background:#102b29;border:1px solid #24645a;border-radius:12px;color:#79e5c0;margin-bottom:22px}
-h2{font-size:19px;margin-top:27px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:#111d30;border:1px solid #263b59;border-radius:15px;padding:17px}
-.card .emoji{font-size:27px}
-.card h3{font-size:15px;margin:12px 0 6px}
-.card p{font-size:12px;margin:0}
-button{background:#123d65;color:white;border:1px solid #3277ad;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
-button:active{opacity:.7}
-.panel{background:#101b2d;border:1px solid #2a4262;border-radius:15px;padding:17px;margin-top:15px}
-input{width:100%;margin:12px 0;accent-color:#49baff}
-#output{color:#69d9ff;font-weight:bold}
-footer{text-align:center;color:#70849f;padding:35px 15px;font-size:12px}
+body{margin:0;background:radial-gradient(ellipse at top,#142b49,#080d16 55%);color:#eef6ff;font-family:Arial,sans-serif}
+header{padding:25px 18px 18px;border-bottom:1px solid #28415c;background:#090f1b}
+.tag{color:var(--cyan);font-size:10px;letter-spacing:3px}
+h1{font-size:30px;margin:9px 0;background:linear-gradient(90deg,#fff,#56baff);background-clip:text;color:transparent}
+header p{color:var(--muted);font-size:12px}
+main{max-width:850px;margin:auto;padding:16px}
+.status{border:1px solid #1769a5;background:#0d2035;padding:13px;border-radius:12px;color:#65caff;font-size:12px}
+h2{font-size:18px;margin:25px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:linear-gradient(145deg,#17263a,#0d1522);border:1px solid #263e58;border-radius:14px;padding:16px;min-width:0}
+.card .emoji{font-size:25px}
+.card h3{margin:10px 0 5px;font-size:15px}
+.card p{color:var(--muted);font-size:12px;line-height:1.5}
+button{background:linear-gradient(90deg,#0876d8,#13a9ed);border:0;border-radius:9px;padding:11px 14px;color:white;font-weight:bold;width:100%;margin-top:8px}
+input[type=range]{width:100%;accent-color:#21aaff}
+canvas{width:100%;background:#07111e;border:1px solid #294665;border-radius:12px;display:block}
+.readout{color:#5ed4ff;font-size:12px;line-height:1.8}
+a{color:#59caff}
+footer{text-align:center;padding:25px;color:#71859d;font-size:11px}
 </style>
 </head>
 <body>
 <header>
-<small>ACADEMIA TÉCNICA · LABORATORIO DIGITAL</small>
-<h1>⚙️ CESAR LAB 5.0</h1>
+<div class="tag">ACADEMIA TÉCNICA · LABORATORIO DIGITAL</div>
+<h1>⚙ CESAR LAB 5.1</h1>
 <p>Inteligencia artificial · Ingeniería · Robótica · Automatización</p>
 </header>
-
 <main>
-<div class="status">● SISTEMA INICIALIZADO · MODO GRATUITO</div>
+<div class="status">● SISTEMA INICIALIZADO · EDICIÓN GRATUITA · MÓVIL</div>
 
 <h2>Centro de operaciones</h2>
-<p>Bienvenido a tu laboratorio de desarrollo tecnológico. Aprende construyendo proyectos reales, desde cero hasta nivel avanzado.</p>
-
 <div class="grid">
-<div class="card">
-<div class="emoji">🤖</div>
-<h3>Inteligencia artificial</h3>
-<p>Diseño de asistentes y sistemas inteligentes.</p>
-</div>
-<div class="card">
-<div class="emoji">⚡</div>
-<h3>Electrónica</h3>
-<p>Circuitos, Arduino, ESP32 y sensores.</p>
-</div>
-<div class="card">
-<div class="emoji">⚙️</div>
-<h3>Mecánica</h3>
-<p>Motores, mecanismos y transmisión.</p>
-</div>
-<div class="card">
-<div class="emoji">🦾</div>
-<h3>Robótica</h3>
-<p>Brazos robóticos y máquinas autónomas.</p>
-</div>
-<div class="card">
-<div class="emoji">💻</div>
-<h3>Programación</h3>
-<p>HTML, JavaScript, Python y lógica.</p>
-</div>
-<div class="card">
-<div class="emoji">🏭</div>
-<h3>Automatización</h3>
-<p>Control industrial y procesos.</p>
-</div>
+<div class="card"><div class="emoji">🧠</div><h3>Inteligencia artificial</h3><p>Centro de aprendizaje y herramientas de IA.</p><button onclick="showInfo('IA','Este módulo será el centro de integración de asistentes inteligentes. Esta versión todavía no tiene una IA conectada.')">Abrir módulo</button></div>
+<div class="card"><div class="emoji">⚡</div><h3>Electrónica</h3><p>Circuitos, componentes y controladores.</p><button onclick="showInfo('Electrónica','Aprende a diseñar circuitos y explorar Arduino y ESP32 mediante simuladores.')">Abrir módulo</button></div>
+<div class="card"><div class="emoji">⚙️</div><h3>Mecánica</h3><p>Motores, mecanismos y diseño de máquinas.</p><button onclick="showInfo('Mecánica','Próximamente: proyectos guiados de motores, transmisiones y mecanismos.')">Abrir módulo</button></div>
+<div class="card"><div class="emoji">🦾</div><h3>Robótica</h3><p>Brazos robóticos y sistemas de movimiento.</p><button onclick="document.getElementById('simulador').scrollIntoView({behavior:'smooth'})">Ir al simulador</button></div>
+<div class="card"><div class="emoji">💻</div><h3>Programación</h3><p>Lógica, algoritmos y programación.</p><button onclick="showInfo('Programación','Aprende lógica y programación con ejercicios prácticos.')">Abrir módulo</button></div>
+<div class="card"><div class="emoji">🏭</div><h3>Automatización</h3><p>Procesos industriales y sistemas de control.</p><button onclick="showInfo('Automatización','Explora sensores, actuadores, secuencias y control industrial.')">Abrir módulo</button></div>
 </div>
 
-<h2>Laboratorio de simulación</h2>
-<div class="panel">
-<h3>🦾 Brazo robótico 2D</h3>
-<p>Simulación básica de dos articulaciones. Mueve los controles para cambiar su posición.</p>
-<label>Ángulo del primer brazo: <span id="a1">45</span>°</label>
-<input id="s1" type="range" min="-90" max="90" value="45">
-<label>Ángulo del segundo brazo: <span id="a2">45</span>°</label>
-<input id="s2" type="range" min="-120" max="120" value="45">
-<canvas id="robot" width="320" height="240" style="width:100%;background:#091322;border-radius:12px;margin-top:12px"></canvas>
-<p id="output">Simulador listo.</p>
+<h2 id="simulador">🦾 Simulador de brazo robótico 2D</h2>
+<div class="card">
+<p>Modifica los ángulos para observar el movimiento de las articulaciones.</p>
+<label>Articulación 1: <span id="v1">45</span>°</label>
+<input id="a1" type="range" min="-90" max="90" value="45" oninput="draw()">
+<label>Articulación 2: <span id="v2">30</span>°</label>
+<input id="a2" type="range" min="-120" max="120" value="30" oninput="draw()">
+<canvas id="arm" width="600" height="350"></canvas>
+<div class="readout" id="coords">Coordenadas: calculando...</div>
+<button onclick="resetArm()">Reiniciar articulaciones</button>
 </div>
 
-<h2>Proyectos del laboratorio</h2>
-<div class="panel">
-<h3>Proyecto 01 · Brazo robótico</h3>
-<p>Objetivo: construir un brazo articulado controlado por motores.</p>
-<p>Estado: Preparación</p>
-</div>
-<div class="panel">
-<h3>Proyecto 02 · Control electrónico</h3>
-<p>Objetivo: simular sensores y actuadores con microcontroladores.</p>
-<p>Estado: Pendiente</p>
-</div>
-<div class="panel">
-<h3>Proyecto 03 · Máquina automatizada</h3>
-<p>Objetivo: diseñar una máquina con movimiento y control automático.</p>
-<p>Estado: Pendiente</p>
-</div>
+<h2>🚀 Proyectos de ingeniería</h2>
+<div class="card"><h3>01 · Brazo robótico</h3><p>Diseña un brazo articulado, comprende sus movimientos y prepara una versión física.</p></div>
+<div class="card"><h3>02 · Sistema electrónico</h3><p>Explora sensores, conexiones y controladores mediante simulación.</p></div>
+<div class="card"><h3>03 · Máquina automatizada</h3><p>Diseña una máquina con motor, mecanismo y sistema de control.</p></div>
 
-<h2>Herramientas gratuitas</h2>
-<div class="panel">
-<p>🔬 Simulación electrónica</p>
-<a href="https://wokwi.com/" target="_blank" style="color:#65caff">Abrir Wokwi ↗</a>
-<p>📐 Diseño mecánico CAD</p>
-<a href="https://www.onshape.com/" target="_blank" style="color:#65caff">Abrir Onshape ↗</a>
-<p>🧠 Investigación y programación</p>
-<a href="https://colab.research.google.com/" target="_blank" style="color:#65caff">Abrir Google Colab ↗</a>
+<h2>🧰 Laboratorio de herramientas</h2>
+<div class="card">
+<p><a href="https://wokwi.com/" target="_blank">Wokwi · Simulador de electrónica</a></p>
+<p><a href="https://www.onshape.com/" target="_blank">Onshape · Diseño CAD 3D</a></p>
+<p><a href="https://colab.research.google.com/" target="_blank">Google Colab · Programación</a></p>
 </div>
 </main>
-
-<footer>CESAR LAB 5.0 · DESARROLLO TECNOLÓGICO<br>Construir · Aprender · Innovar</footer>
+<footer>CESAR LAB 5.1 · LABORATORIO DIGITAL DE INGENIERÍA<br>Aprende · Diseña · Simula · Construye</footer>
 
 <script>
-const canvas=document.getElementById("robot");
-const ctx=canvas.getContext("2d");
+function showInfo(title,message){alert(title+"\n\n"+message)}
 function draw(){
- const a=Number(document.getElementById("s1").value);
- const b=Number(document.getElementById("s2").value);
- document.getElementById("a1").textContent=a;
- document.getElementById("a2").textContent=b;
- ctx.clearRect(0,0,320,240);
- const x=160,y=205,L1=75,L2=65;
- const r1=(a-90)*Math.PI/180;
- const r2=(a+b-90)*Math.PI/180;
- const x1=x+L1*Math.cos(r1),y1=y+L1*Math.sin(r1);
- const x2=x1+L2*Math.cos(r2),y2=y1+L2*Math.sin(r2);
- ctx.lineWidth=12;
- ctx.lineCap="round";
- ctx.strokeStyle="#399de5";
- ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.stroke();
- ctx.strokeStyle="#63d7c0";
- ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
- ctx.fillStyle="#eaf5ff";
- [ [x,y],[x1,y1],[x2,y2] ].forEach(([px,py])=>{
- ctx.beginPath();ctx.arc(px,py,9,0,Math.PI*2);ctx.fill();
- });
- document.getElementById("output").textContent=
- "Extremo del brazo: X "+Math.round(x2)+" · Y "+Math.round(y2);
+const canvas=document.getElementById('arm');
+const ctx=canvas.getContext('2d');
+const a=Number(document.getElementById('a1').value);
+const b=Number(document.getElementById('a2').value);
+document.getElementById('v1').textContent=a;
+document.getElementById('v2').textContent=b;
+ctx.clearRect(0,0,600,350);
+ctx.strokeStyle='#18314c';ctx.lineWidth=1;
+for(let x=0;x<600;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,350);ctx.stroke()}
+for(let y=0;y<350;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(600,y);ctx.stroke()}
+const base={x:300,y:290},L1=110,L2=90;
+const r1=a*Math.PI/180;
+const r2=(a+b)*Math.PI/180;
+const p1={x:base.x+L1*Math.cos(r1),y:base.y-L1*Math.sin(r1)};
+const p2={x:p1.x+L2*Math.cos(r2),y:p1.y-L2*Math.sin(r2)};
+ctx.lineCap='round';
+ctx.strokeStyle='#168cff';ctx.lineWidth=17;
+ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
+ctx.strokeStyle='#b9d6ee';ctx.lineWidth=13;
+ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+for(const p of [base,p1,p2]){ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fillStyle='#48d9ff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+document.getElementById('coords').textContent='Extremo X: '+Math.round(p2.x-base.x)+' · Y: '+Math.round(base.y-p2.y)+' px';
 }
-document.getElementById("s1").addEventListener("input",draw);
-document.getElementById("s2").addEventListener("input",draw);
+function resetArm(){document.getElementById('a1').value=45;document.getElementById('a2').value=30;draw()}
 draw();
 </script>
 </body>
