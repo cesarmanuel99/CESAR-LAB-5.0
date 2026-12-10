@@ -1,106 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d16">
-<title>CESAR LAB 5.1</title>
+<title>CESAR LAB 6.0</title>
 <style>
-:root{--bg:#080d16;--panel:#111b2a;--blue:#168cff;--cyan:#48d9ff;--silver:#d9e5f2;--muted:#91a4bb}
+:root{--bg:#080d16;--panel:#111d2d;--blue:#168cff;--cyan:#48d9ff;--silver:#dce8f5;--muted:#9aadc3}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#142b49,#080d16 55%);color:#eef6ff;font-family:Arial,sans-serif}
-header{padding:25px 18px 18px;border-bottom:1px solid #28415c;background:#090f1b}
-.tag{color:var(--cyan);font-size:10px;letter-spacing:3px}
-h1{font-size:30px;margin:9px 0;background:linear-gradient(90deg,#fff,#56baff);background-clip:text;color:transparent}
-header p{color:var(--muted);font-size:12px}
-main{max-width:850px;margin:auto;padding:16px}
-.status{border:1px solid #1769a5;background:#0d2035;padding:13px;border-radius:12px;color:#65caff;font-size:12px}
-h2{font-size:18px;margin:25px 0 12px}
+body{margin:0;background:radial-gradient(ellipse at top,#183454,#080d16 58%);color:#edf6ff;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#09111e;border-bottom:1px solid #284967}
+.tag{font-size:10px;letter-spacing:3px;color:var(--cyan)}
+h1{font-size:30px;margin:10px 0;background:linear-gradient(90deg,#fff,#52baff);background-clip:text;color:transparent}
+header p,.muted{color:var(--muted);font-size:12px;line-height:1.6}
+main{max-width:900px;margin:auto;padding:16px}
+.status,.notice{padding:13px;border-radius:12px;background:#10253b;border:1px solid #1769a5;color:#65ceff;font-size:12px;line-height:1.6}
+h2{font-size:19px;margin:27px 0 13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card{background:linear-gradient(145deg,#17263a,#0d1522);border:1px solid #263e58;border-radius:14px;padding:16px;min-width:0}
-.card .emoji{font-size:25px}
-.card h3{margin:10px 0 5px;font-size:15px}
-.card p{color:var(--muted);font-size:12px;line-height:1.5}
-button{background:linear-gradient(90deg,#0876d8,#13a9ed);border:0;border-radius:9px;padding:11px 14px;color:white;font-weight:bold;width:100%;margin-top:8px}
-input[type=range]{width:100%;accent-color:#21aaff}
-canvas{width:100%;background:#07111e;border:1px solid #294665;border-radius:12px;display:block}
-.readout{color:#5ed4ff;font-size:12px;line-height:1.8}
+.card{background:linear-gradient(145deg,#17283d,#0c1522);border:1px solid #29445f;border-radius:14px;padding:15px;margin-bottom:11px}
+.emoji{font-size:26px}
+h3{font-size:15px;margin:9px 0}
+p{font-size:13px;line-height:1.6;color:#b3c3d6}
+button{background:linear-gradient(90deg,#0876d8,#13a9ed);border:0;border-radius:9px;padding:12px;color:white;font-weight:bold;width:100%;margin-top:9px}
+button.secondary{background:#1a3049;border:1px solid #3d6285}
+input,select,textarea{width:100%;background:#091321;color:white;border:1px solid #35516d;border-radius:8px;padding:11px;margin:7px 0 12px}
+input[type=range]{padding:0;accent-color:#24aaff}
+label{font-size:12px;color:#bcd5eb}
+canvas{width:100%;background:#07111e;border:1px solid #294665;border-radius:12px;display:block;margin-top:12px}
+.output{padding:12px;background:#081523;border:1px solid #29445f;border-radius:9px;color:#5ed4ff;font-size:12px;line-height:1.7;white-space:pre-wrap}
 a{color:#59caff}
-footer{text-align:center;padding:25px;color:#71859d;font-size:11px}
+footer{text-align:center;padding:25px;color:#8296ad;font-size:11px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
 <div class="tag">ACADEMIA TÉCNICA · LABORATORIO DIGITAL</div>
-<h1>⚙ CESAR LAB 5.1</h1>
-<p>Inteligencia artificial · Ingeniería · Robótica · Automatización</p>
+<h1>⚙ CESAR LAB 6.0</h1>
+<p>Artificial Intelligence · Mechatronics · Robotics · Automation</p>
 </header>
 <main>
-<div class="status">● SISTEMA INICIALIZADO · EDICIÓN GRATUITA · MÓVIL</div>
+<div class="status">● CESAR LAB 6.0 · SISTEMA OPERATIVO · MODO GRATUITO</div>
 
 <h2>Centro de operaciones</h2>
 <div class="grid">
-<div class="card"><div class="emoji">🧠</div><h3>Inteligencia artificial</h3><p>Centro de aprendizaje y herramientas de IA.</p><button onclick="showInfo('IA','Este módulo será el centro de integración de asistentes inteligentes. Esta versión todavía no tiene una IA conectada.')">Abrir módulo</button></div>
-<div class="card"><div class="emoji">⚡</div><h3>Electrónica</h3><p>Circuitos, componentes y controladores.</p><button onclick="showInfo('Electrónica','Aprende a diseñar circuitos y explorar Arduino y ESP32 mediante simuladores.')">Abrir módulo</button></div>
-<div class="card"><div class="emoji">⚙️</div><h3>Mecánica</h3><p>Motores, mecanismos y diseño de máquinas.</p><button onclick="showInfo('Mecánica','Próximamente: proyectos guiados de motores, transmisiones y mecanismos.')">Abrir módulo</button></div>
-<div class="card"><div class="emoji">🦾</div><h3>Robótica</h3><p>Brazos robóticos y sistemas de movimiento.</p><button onclick="document.getElementById('simulador').scrollIntoView({behavior:'smooth'})">Ir al simulador</button></div>
-<div class="card"><div class="emoji">💻</div><h3>Programación</h3><p>Lógica, algoritmos y programación.</p><button onclick="showInfo('Programación','Aprende lógica y programación con ejercicios prácticos.')">Abrir módulo</button></div>
-<div class="card"><div class="emoji">🏭</div><h3>Automatización</h3><p>Procesos industriales y sistemas de control.</p><button onclick="showInfo('Automatización','Explora sensores, actuadores, secuencias y control industrial.')">Abrir módulo</button></div>
+<div class="card"><div class="emoji">🧠</div><h3>IA de ingeniería</h3><p>Asistente educativo para consultar conceptos y planear proyectos.</p><button onclick="show('ia')">Entrar</button></div>
+<div class="card"><div class="emoji">⚡</div><h3>Electrónica</h3><p>Explora componentes, voltaje y circuitos básicos.</p><button onclick="show('electronica')">Entrar</button></div>
+<div class="card"><div class="emoji">⚙️</div><h3>Motores y mecánica</h3><p>Calcula velocidad, relación de transmisión y movimiento.</p><button onclick="show('motores')">Entrar</button></div>
+<div class="card"><div class="emoji">🦾</div><h3>Robótica</h3><p>Controla un brazo robótico virtual de dos articulaciones.</p><button onclick="show('robotica')">Entrar</button></div>
+<div class="card"><div class="emoji">💻</div><h3>Programación</h3><p>Aprende lógica y algoritmos.</p><button onclick="show('programacion')">Entrar</button></div>
+<div class="card"><div class="emoji">🏭</div><h3>Automatización</h3><p>Experimenta con sensores y secuencias industriales.</p><button onclick="show('automatizacion')">Entrar</button></div>
 </div>
 
-<h2 id="simulador">🦾 Simulador de brazo robótico 2D</h2>
+<section id="ia" class="hidden">
+<h2>🧠 Asistente de ingeniería</h2>
 <div class="card">
-<p>Modifica los ángulos para observar el movimiento de las articulaciones.</p>
+<p>Escribe una pregunta sobre ingeniería, electrónica, mecánica o robótica.</p>
+<textarea id="pregunta" rows="3" placeholder="Ejemplo: ¿Cómo funciona un motor eléctrico?"></textarea>
+<button onclick="consultar()">Consultar asistente</button>
+<div class="output" id="respuesta">El asistente educativo local está listo.</div>
+<p class="muted">Esta es una demostración local con respuestas educativas predefinidas. Todavía no está conectada a un modelo de IA externo.</p>
+</div>
+</section>
+
+<section id="electronica" class="hidden">
+<h2>⚡ Laboratorio electrónico</h2>
+<div class="card">
+<p>Simulador básico de circuito en serie con una fuente y una resistencia.</p>
+<label>Voltaje de alimentación (V)</label>
+<input id="voltaje" type="number" value="12" min="0" step="0.5">
+<label>Resistencia (ohmios)</label>
+<input id="resistencia" type="number" value="100" min="0.1" step="1">
+<button onclick="circuito()">Calcular circuito</button>
+<div class="output" id="resultadoCircuito">Introduce valores y calcula.</div>
+</div>
+</section>
+
+<section id="motores" class="hidden">
+<h2>⚙️ Laboratorio de motores</h2>
+<div class="card">
+<p>Calculadora de transmisión por poleas o engranajes. Modelo ideal, sin pérdidas.</p>
+<label>Velocidad del motor (RPM)</label>
+<input id="rpm" type="number" value="200" min="0">
+<label>Dientes o diámetro de entrada</label>
+<input id="entrada" type="number" value="20" min="0.1">
+<label>Dientes o diámetro de salida</label>
+<input id="salida" type="number" value="40" min="0.1">
+<button onclick="motor()">Calcular velocidad de salida</button>
+<div class="output" id="resultadoMotor">Resultado pendiente.</div>
+</div>
+</section>
+
+<section id="robotica" class="hidden">
+<h2>🦾 Simulador de brazo robótico</h2>
+<div class="card">
 <label>Articulación 1: <span id="v1">45</span>°</label>
 <input id="a1" type="range" min="-90" max="90" value="45" oninput="draw()">
 <label>Articulación 2: <span id="v2">30</span>°</label>
 <input id="a2" type="range" min="-120" max="120" value="30" oninput="draw()">
 <canvas id="arm" width="600" height="350"></canvas>
-<div class="readout" id="coords">Coordenadas: calculando...</div>
-<button onclick="resetArm()">Reiniciar articulaciones</button>
+<div class="output" id="coords">Coordenadas calculadas.</div>
+<button class="secondary" onclick="resetArm()">Reiniciar brazo</button>
 </div>
+</section>
 
-<h2>🚀 Proyectos de ingeniería</h2>
-<div class="card"><h3>01 · Brazo robótico</h3><p>Diseña un brazo articulado, comprende sus movimientos y prepara una versión física.</p></div>
-<div class="card"><h3>02 · Sistema electrónico</h3><p>Explora sensores, conexiones y controladores mediante simulación.</p></div>
-<div class="card"><h3>03 · Máquina automatizada</h3><p>Diseña una máquina con motor, mecanismo y sistema de control.</p></div>
-
-<h2>🧰 Laboratorio de herramientas</h2>
+<section id="programacion" class="hidden">
+<h2>💻 Laboratorio de programación</h2>
 <div class="card">
-<p><a href="https://wokwi.com/" target="_blank">Wokwi · Simulador de electrónica</a></p>
-<p><a href="https://www.onshape.com/" target="_blank">Onshape · Diseño CAD 3D</a></p>
+<p>Ejercicio: identificar si un número es par o impar.</p>
+<label>Escribe un número entero</label>
+<input id="numero" type="number" value="8">
+<button onclick="paridad()">Ejecutar algoritmo</button>
+<div class="output" id="resultadoCodigo">Esperando ejecución...</div>
+</div>
+</section>
+
+<section id="automatizacion" class="hidden">
+<h2>🏭 Laboratorio de automatización</h2>
+<div class="card">
+<p>Simulación de una banda transportadora con sensor y motor. No controla hardware real.</p>
+<div class="output" id="estadoBanda">Motor detenido · Sensor libre</div>
+<button onclick="banda(true)">Iniciar banda</button>
+<button class="secondary" onclick="banda(false)">Detener banda</button>
+<button class="secondary" onclick="sensor()">Simular detección de pieza</button>
+</div>
+</section>
+
+<h2>🚀 Centro de proyectos</h2>
+<div class="card"><div class="emoji">🦾</div><h3>Proyecto 01 · Brazo robótico</h3><p>Diseñar un brazo articulado, estudiar sus movimientos y planear su construcción.</p><button onclick="proyecto('Brazo robótico','Materiales iniciales: estructura, servomotores, controlador, cables y fuente adecuada. Primero define el alcance y la carga útil.')">Ver guía</button></div>
+<div class="card"><div class="emoji">🥔</div><h3>Proyecto 02 · Máquina cortadora</h3><p>Diseño de mecanismo, motor, cuchilla, alimentación y protecciones.</p><button onclick="proyecto('Máquina cortadora','Etapas: medir la estructura, definir capacidad, calcular velocidad y par, diseñar transmisión, proteger cuchillas y validar seguridad antes de construir.')">Ver guía</button></div>
+<div class="card"><div class="emoji">🏭</div><h3>Proyecto 03 · Banda automática</h3><p>Motor, sensor, estructura y control de movimiento.</p><button onclick="proyecto('Banda automática','Materiales de referencia: motorreductor, banda, rodillos, sensor, controlador, fuente y paro de emergencia. Dimensiona antes de comprar.')">Ver guía</button></div>
+<div class="card"><div class="emoji">🔌</div><h3>Proyecto 04 · Control Arduino / ESP32</h3><p>Aprende a programar entradas, salidas y sensores usando simuladores.</p><button onclick="proyecto('Control Arduino / ESP32','Comienza con un LED virtual, después agrega un botón, un sensor y finalmente un actuador. Prueba primero en simulación.')">Ver guía</button></div>
+
+<h2>🧰 Herramientas gratuitas</h2>
+<div class="card">
+<p><a href="https://wokwi.com/" target="_blank">Wokwi · Simulación de electrónica</a></p>
+<p><a href="https://www.onshape.com/" target="_blank">Onshape · Diseño mecánico 3D</a></p>
 <p><a href="https://colab.research.google.com/" target="_blank">Google Colab · Programación</a></p>
 </div>
+<div id="detalle" class="card hidden"></div>
+<div class="notice">CESAR LAB 6.0 es un laboratorio educativo. Las simulaciones no sustituyen pruebas físicas, cálculos de seguridad ni equipos de protección.</div>
 </main>
-<footer>CESAR LAB 5.1 · LABORATORIO DIGITAL DE INGENIERÍA<br>Aprende · Diseña · Simula · Construye</footer>
+<footer>CESAR LAB 6.0 · LABORATORIO DIGITAL DE INGENIERÍA<br>APRENDE · DISEÑA · SIMULA · CONSTRUYE</footer>
 
 <script>
-function showInfo(title,message){alert(title+"\n\n"+message)}
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function proyecto(nombre,descripcion){
+let d=document.getElementById('detalle');
+d.classList.remove('hidden');
+d.innerHTML='<h3>'+nombre+'</h3><p>'+descripcion+'</p>';
+d.scrollIntoView({behavior:'smooth'});
+}
+function consultar(){
+let q=document.getElementById('pregunta').value.toLowerCase();
+let r='Puedo ayudarte a organizar el problema. Define primero el objetivo, las variables, las unidades y las condiciones de operación. Esta respuesta es una guía local, no una consulta a una IA externa.';
+if(q.includes('motor'))r='Un motor convierte energía eléctrica en movimiento mecánico. Para seleccionarlo revisa voltaje, RPM, par, potencia, ciclo de trabajo y carga.';
+else if(q.includes('arduino')||q.includes('esp32'))r='Arduino y ESP32 son plataformas de control programable. Puedes practicar entradas, salidas, sensores y actuadores en Wokwi antes de comprar hardware.';
+else if(q.includes('voltaje')||q.includes('resistencia'))r='La ley de Ohm relaciona voltaje, corriente y resistencia: V = I × R. Mantén las unidades consistentes y verifica la potencia disipada.';
+else if(q.includes('robot'))r='Un robot articulado usa juntas y actuadores para posicionar su herramienta. Define grados de libertad, alcance, carga útil y precisión.';
+else if(q.includes('automat'))r='Un sistema automatizado combina sensores, controlador, actuadores y lógica de operación. Incluye paro de emergencia y protecciones adecuadas.';
+document.getElementById('respuesta').textContent=r;
+}
+function circuito(){
+let v=Number(document.getElementById('voltaje').value),r=Number(document.getElementById('resistencia').value);
+if(!Number.isFinite(v)||!Number.isFinite(r)||v<0||r<=0){document.getElementById('resultadoCircuito').textContent='Introduce voltaje no negativo y resistencia mayor que cero.';return}
+let i=v/r,p=v*i;
+document.getElementById('resultadoCircuito').textContent='Corriente: '+i.toFixed(3)+' A\nPotencia: '+p.toFixed(3)+' W\nModelo ideal: V = I × R';
+}
+function motor(){
+let rpm=Number(document.getElementById('rpm').value),e=Number(document.getElementById('entrada').value),s=Number(document.getElementById('salida').value);
+if(!Number.isFinite(rpm)||!Number.isFinite(e)||!Number.isFinite(s)||rpm<0||e<=0||s<=0){document.getElementById('resultadoMotor').textContent='Verifica los valores. Las dimensiones deben ser mayores que cero.';return}
+document.getElementById('resultadoMotor').textContent='Relación de transmisión: '+(s/e).toFixed(2)+':1\nVelocidad de salida ideal: '+(rpm*e/s).toFixed(2)+' RPM\nNo incluye pérdidas ni deslizamiento.';
+}
 function draw(){
-const canvas=document.getElementById('arm');
-const ctx=canvas.getContext('2d');
-const a=Number(document.getElementById('a1').value);
-const b=Number(document.getElementById('a2').value);
-document.getElementById('v1').textContent=a;
-document.getElementById('v2').textContent=b;
-ctx.clearRect(0,0,600,350);
-ctx.strokeStyle='#18314c';ctx.lineWidth=1;
+let c=document.getElementById('arm'),ctx=c.getContext('2d');
+let a=Number(document.getElementById('a1').value),b=Number(document.getElementById('a2').value);
+document.getElementById('v1').textContent=a;document.getElementById('v2').textContent=b;
+ctx.clearRect(0,0,600,350);ctx.strokeStyle='#18314c';ctx.lineWidth=1;
 for(let x=0;x<600;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,350);ctx.stroke()}
 for(let y=0;y<350;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(600,y);ctx.stroke()}
-const base={x:300,y:290},L1=110,L2=90;
-const r1=a*Math.PI/180;
-const r2=(a+b)*Math.PI/180;
-const p1={x:base.x+L1*Math.cos(r1),y:base.y-L1*Math.sin(r1)};
-const p2={x:p1.x+L2*Math.cos(r2),y:p1.y-L2*Math.sin(r2)};
-ctx.lineCap='round';
-ctx.strokeStyle='#168cff';ctx.lineWidth=17;
-ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
-ctx.strokeStyle='#b9d6ee';ctx.lineWidth=13;
-ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
-for(const p of [base,p1,p2]){ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fillStyle='#48d9ff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+let base={x:300,y:290},L1=110,L2=90,r1=a*Math.PI/180,r2=(a+b)*Math.PI/180;
+let p1={x:base.x+L1*Math.cos(r1),y:base.y-L1*Math.sin(r1)};
+let p2={x:p1.x+L2*Math.cos(r2),y:p1.y-L2*Math.sin(r2)};
+ctx.lineCap='round';ctx.strokeStyle='#168cff';ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
+ctx.strokeStyle='#b9d6ee';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+[base,p1,p2].forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,11,0,Math.PI*2);ctx.fillStyle='#48d9ff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()});
 document.getElementById('coords').textContent='Extremo X: '+Math.round(p2.x-base.x)+' · Y: '+Math.round(base.y-p2.y)+' px';
 }
 function resetArm(){document.getElementById('a1').value=45;document.getElementById('a2').value=30;draw()}
+let motorActivo=false;
+function banda(on){motorActivo=on;document.getElementById('estadoBanda').textContent=on?'Motor encendido · Banda en movimiento · Sensor libre':'Motor detenido · Banda detenida · Sensor libre'}
+function sensor(){document.getElementById('estadoBanda').textContent='Pieza detectada · Sensor activado · '+(motorActivo?'Motor detenido por secuencia de demostración':'Motor permanece detenido')}
+function paridad(){let n=Number(document.getElementById('numero').value);document.getElementById('resultadoCodigo').textContent=Number.isInteger(n)?(n%2===0?'El número es PAR.':'El número es IMPAR.'):'Introduce un número entero.'}
 draw();
 </script>
 </body>
